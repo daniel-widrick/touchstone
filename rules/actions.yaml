@@ -211,3 +211,35 @@ rules:
       pass: "The account menu opens when its button is clicked and closes on Escape."
       fail: "The navigation submenu appears on mouseover only."
       na: "No menus or popovers."
+
+  - id: ACT-014
+    rule: "Every control names what it does on hover and on keyboard focus, in five words or fewer."
+    why: "In a dense tool many controls are compact or terse; a short name on demand settles what a control does without a trip to documentation, and a long one is not read."
+    applies_when: "A screen of a working tool with buttons, toggles, selects or icon controls."
+    pass_when: "Each control shows a tooltip (title or a tooltip component reachable by focus) of one to five words saying what it does or what it is, such as 'Undo last edit' or 'Remove this filter'. The tooltip adds to the visible label, never replaces a needed one, and does not repeat a visible label word for word."
+    evidence: dom
+    severity: minor
+    support: house-preference
+    sources: ["house:2026-12-03 working-tool feedback on a visual builder", "nng:tooltip-guidelines", "primer:components/tooltip/guidelines"]
+    counters: [B1.2]
+    exceptions: ["Plain text fields whose visible label already says everything.", "Marketing and content pages, where tooltips add clutter."]
+    dissent: "The complaint catalog lists tooltips added to answer every piece of feedback as clutter (B3.4). Hover text is invisible until asked for, so it does not clutter the screen; the five-word ceiling keeps it from becoming a second layer of prose."
+    examples:
+      pass: "An up arrow beside a column shows 'Move column up'; the health icon shows 'Query cost check'."
+      fail: "Six icon buttons with no hover text, or a tooltip of two sentences explaining a Run button."
+      na: "A screen with no controls."
+
+  - id: ACT-015
+    rule: "Where the screen shows a thing the user can change, the thing itself is the way to change it."
+    why: "People act on what they see; when a diagram, list or summary only depicts and the controls live elsewhere, they hunt for the control and lose the link between the two."
+    applies_when: "A canvas, diagram, card, chip or summary depicts objects that have settings or can be included or excluded."
+    pass_when: "Clicking or activating a depicted object opens or scrolls to its settings with that object selected, and inclusion can be toggled in place (a checkbox on a listed field, a switch on a card). Every such element is a real control (ACT-004) with a name."
+    evidence: walk
+    severity: major
+    support: some-support
+    sources: ["hutchins1985", "house:2026-12-03 working-tool feedback on a visual builder"]
+    counters: [B1.3, B1.4]
+    examples:
+      pass: "Clicking the line between two tables on a query canvas opens that join's settings; ticking a column listed in a table box adds it to the output."
+      fail: "A diagram whose join lines do nothing when clicked, while the join type is edited in a form under an unrelated heading."
+      na: "A static picture with nothing the user can change."

@@ -24,6 +24,9 @@ Read this while building. The records below are for judging.
 - **DATA-014** Emphasis is rare and means one thing.
 - **DATA-015** A mark the product uses in its own sense is explained where it is used, and means one thing everywhere.
 - **DATA-016** A value shown as current says when it was last updated, or keeps itself up to date.
+- **DATA-017** An object shows its parts where it appears, up to a limit, with a control saying how many more there are.
+- **DATA-018** A panel with nothing to show yet stays collapsed until it has something, and any secondary panel can be collapsed and opened again.
+- **DATA-019** Two views of the same document are sections that can be open together, each collapsible, in place of a switch that shows one at a time.
 
 ## Records
 
@@ -220,3 +223,40 @@ Read this while building. The records below are for judging.
 - Failing example: 'On shift now' that still names last night's crew on a page left open since then, with no time shown.
 - Not applicable: Values that do not change while the screen is open, such as a saved invoice.
 - Sources: sm86:4.1/9; sm86:2.7.3/2
+
+### DATA-017 An object shows its parts where it appears, up to a limit, with a control saying how many more there are.
+
+- Why: Seeing an object's contents in place is what makes it usable from there; showing all of them swamps the layout, and showing none sends the user elsewhere to find them.
+- Applies when: A box, card or node stands for an object with a list of parts the user works with, such as a table's columns or a group's members.
+- Passes when: The first parts, up to a set number that fits the layout, are listed in the object, followed by one control naming the remainder ('12 more') that shows the rest in place, and a way to show fewer again.
+- Evidence: inspect the running page
+- Severity: minor. Support: house preference, not evidence.
+- Passing example: A table box on a query canvas lists eight columns and '+ 23 more'.
+- Failing example: A table box showing only the table's name, so columns are picked from a separate dropdown; or one listing all 140 columns.
+- Not applicable: Objects with no parts the user works with.
+- Sources: house:2026-12-03 working-tool feedback on a visual builder; house:2026-11-16 show what fits plus More, no side scrolling
+
+### DATA-018 A panel with nothing to show yet stays collapsed until it has something, and any secondary panel can be collapsed and opened again.
+
+- Why: An empty panel takes space from the work in progress; a panel that cannot be folded away forces the user to work around it.
+- Applies when: A screen divided into panels or regions, such as an editor with a results area, a side panel or an output pane.
+- Passes when: A region whose content comes from an action not yet taken (results before a first run) is collapsed to its header and opens when content arrives. Each secondary region has a control in its header to collapse and open it, showing its state (ACC-014), and the space it gives up goes to the remaining regions.
+- Evidence: do the step in the running UI and observe
+- Severity: minor. Support: house preference, not evidence.
+- Passing example: A new query tab shows the builder full height with a collapsed 'Results' header; running the query opens it.
+- Failing example: Half the window shows 'Run a query to see results here' before anything has been run, and the side panel cannot be hidden.
+- Not applicable: A single-region screen.
+- Sources: house:2026-12-03 working-tool feedback on a visual builder; nng:accordions-on-desktop
+
+### DATA-019 Two views of the same document are sections that can be open together, each collapsible, in place of a switch that shows one at a time.
+
+- Why: A switch hides one view to show the other, so the user cannot see how a change in one appears in the other, and the switch and any collapse control become two mechanisms for one job.
+- Applies when: A screen offers two editable or readable views of one document, such as visual and code, rendered and source, or form and JSON.
+- Passes when: Each view is a section with a header that opens and closes it; both can be open at once and stay in step; there is no separate mode switch for the same choice.
+- Evidence: judgment; judge twice, keep only agreeing verdicts
+- Severity: minor. Support: house preference, not evidence.
+- Exceptions: A narrow screen where two sections cannot both be read; the sections then open one at a time.
+- Passing example: 'Visual' and 'SQL' headers above and below; both open shows the canvas and the SQL it produces, editable either way.
+- Failing example: A 'SQL | Visual' toggle in the toolbar plus a separately collapsible SQL pane inside the visual view.
+- Not applicable: A screen with one view of its content.
+- Sources: house:2026-12-03 working-tool feedback on a visual builder

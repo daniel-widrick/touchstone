@@ -327,3 +327,18 @@ rules:
       pass: "A new settings page built from the project's Button and Field components and its color variables."
       fail: "A new page with its own palette, font and button styles in a project that has a design system."
       na: "A new project with nothing to match."
+
+  - id: VIS-021
+    rule: "Text longer than a line or two is given room sized to it."
+    why: "Long warnings and explanations squeezed into a small popover or corner box wrap into a tall narrow column that is hard to read and often clipped."
+    applies_when: "A popover, tooltip, toast or corner panel can hold more than about two lines of text."
+    pass_when: "The container is wide enough for lines of about 45 to 80 characters (VIS-002) and scrolls or grows rather than clipping, or the text moves to a panel or region of its own. Short labels may stay in a tooltip."
+    evidence: measured
+    severity: minor
+    support: house-preference
+    sources: ["house:2026-12-03 working-tool feedback on a visual builder", "hhs:6:12"]
+    counters: [B9.5]
+    examples:
+      pass: "Query warnings open in a panel 560 pixels wide that lists each warning on its own lines."
+      fail: "Three warnings of a sentence each in a 300 pixel box in the corner, wrapping to twenty short lines."
+      na: "Popovers that only ever hold a word or two."

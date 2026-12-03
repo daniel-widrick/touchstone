@@ -43,6 +43,8 @@ Any screen with buttons, links, menus, icons or row actions.
 - ACT-011 Everything a task needs is on the screen, with tooltips used only for extra detail.
 - ACT-012 The same action has the same label, appearance and position on every screen.
 - ACT-013 Menus and popovers open on click or key press.
+- ACT-014 Every control names what it does on hover and on keyboard focus, in five words or fewer.
+- ACT-015 Where the screen shows a thing the user can change, the thing itself is the way to change it.
 
 ## Words on the screen (`copy.md`)
 
@@ -86,6 +88,9 @@ Any screen that shows records, tables, lists, metrics or charts, and any dashboa
 - DATA-014 Emphasis is rare and means one thing.
 - DATA-015 A mark the product uses in its own sense is explained where it is used, and means one thing everywhere.
 - DATA-016 A value shown as current says when it was last updated, or keeps itself up to date.
+- DATA-017 An object shows its parts where it appears, up to a limit, with a control saying how many more there are.
+- DATA-018 A panel with nothing to show yet stays collapsed until it has something, and any secondary panel can be collapsed and opened again.
+- DATA-019 Two views of the same document are sections that can be open together, each collapsible, in place of a switch that shows one at a time.
 
 ## Feedback, messages and confirmations (`feedback.md`)
 
@@ -126,6 +131,9 @@ Any screen where the user types, picks or submits values.
 - FORM-017 The form asks only for what will be used.
 - FORM-018 Field width reflects the expected length of the answer, and units and separators are supplied by the form.
 - FORM-019 Hint text states the same limits that validation enforces.
+- FORM-020 A choice among many options can be typed into, and the list narrows as the user types, matching loosely.
+- FORM-021 A control that picks from known values also accepts typed input wherever the underlying data allows other values.
+- FORM-022 An edit that can be undone applies as soon as it is complete, with no separate Add or Apply step.
 
 ## Navigation and structure (`navigation.md`)
 
@@ -226,12 +234,13 @@ Any screen. These rules cover how appearance helps or hinders reading and use. M
 - VIS-018 A control's label stays on one line.
 - VIS-019 A change of state does not change an element's size or move its neighbors.
 - VIS-020 A screen added to an existing product uses that product's fonts, colors, spacing and components.
+- VIS-021 Text longer than a line or two is given room sized to it.
 
 ## What a code review can settle
 
 For reviewing a change from its diff, without a running page.
 
-- From the code alone (read the source; judgment rules are judged twice): ACC-008, ACC-015, ACT-006, ACT-011, ACT-012, COPY-002, COPY-003, COPY-004, COPY-005, COPY-006, COPY-009, COPY-010, COPY-013, COPY-015, COPY-016, COPY-017, DATA-001, DATA-002, DATA-003, DATA-004, DATA-008, DATA-014, FB-003, FB-005, FB-008, FB-010, FORM-017, FORM-019, NAV-004, NAV-008, NAV-012, PAGE-001, PAGE-003, PAGE-004, PAGE-005, TASK-002, TASK-006, TASK-010, TASK-011, TASK-012, VIS-013, VIS-014, VIS-015, VIS-020.
-- From the markup, where the diff shows it plainly (a template or component, not markup built at run time); otherwise `not run`: ACC-003, ACC-009, ACC-010, ACC-011, ACC-012, ACC-013, ACC-014, ACT-001, ACT-002, ACT-003, ACT-004, ACT-005, ACT-007, ACT-008, ACT-010, COPY-001, COPY-007, COPY-008, DATA-006, DATA-007, DATA-011, DATA-013, DATA-015, FORM-001, FORM-002, FORM-003, FORM-004, FORM-005, FORM-010, FORM-011, FORM-015, FORM-018, NAV-001, NAV-002, NAV-009, NAV-010, PAGE-006, PAGE-008, RESP-002, STATE-009, TASK-007, VIS-008, VIS-010, VIS-011, VIS-016, VIS-017.
-- Need a running page and the checker; `not run` in a code review: ACC-002, ACC-005, ACC-006, ACC-007, ACT-009, COPY-014, DATA-005, NAV-003, NAV-013, NAV-014, PAGE-002, RESP-001, RESP-003, RESP-004, STATE-006, VIS-001, VIS-002, VIS-003, VIS-004, VIS-005, VIS-006, VIS-007, VIS-009, VIS-012, VIS-018.
-- Need the steps done in a running page; in a code review, trace them through the code where the handlers are plain to follow (what happens on submit, on failure, on leaving), otherwise `not run`: ACC-001, ACC-004, ACC-016, ACC-017, ACT-013, COPY-011, COPY-012, DATA-009, DATA-010, DATA-012, DATA-016, FB-001, FB-002, FB-004, FB-006, FB-007, FB-009, FB-011, FORM-006, FORM-007, FORM-008, FORM-009, FORM-012, FORM-013, FORM-014, FORM-016, NAV-005, NAV-006, NAV-007, NAV-011, PAGE-007, RESP-005, RESP-006, STATE-001, STATE-002, STATE-003, STATE-004, STATE-005, STATE-007, STATE-008, STATE-010, TASK-001, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, VIS-019.
+- From the code alone (read the source; judgment rules are judged twice): ACC-008, ACC-015, ACT-006, ACT-011, ACT-012, COPY-002, COPY-003, COPY-004, COPY-005, COPY-006, COPY-009, COPY-010, COPY-013, COPY-015, COPY-016, COPY-017, DATA-001, DATA-002, DATA-003, DATA-004, DATA-008, DATA-014, DATA-019, FB-003, FB-005, FB-008, FB-010, FORM-017, FORM-019, NAV-004, NAV-008, NAV-012, PAGE-001, PAGE-003, PAGE-004, PAGE-005, TASK-002, TASK-006, TASK-010, TASK-011, TASK-012, VIS-013, VIS-014, VIS-015, VIS-020.
+- From the markup, where the diff shows it plainly (a template or component, not markup built at run time); otherwise `not run`: ACC-003, ACC-009, ACC-010, ACC-011, ACC-012, ACC-013, ACC-014, ACT-001, ACT-002, ACT-003, ACT-004, ACT-005, ACT-007, ACT-008, ACT-010, ACT-014, COPY-001, COPY-007, COPY-008, DATA-006, DATA-007, DATA-011, DATA-013, DATA-015, DATA-017, FORM-001, FORM-002, FORM-003, FORM-004, FORM-005, FORM-010, FORM-011, FORM-015, FORM-018, NAV-001, NAV-002, NAV-009, NAV-010, PAGE-006, PAGE-008, RESP-002, STATE-009, TASK-007, VIS-008, VIS-010, VIS-011, VIS-016, VIS-017.
+- Need a running page and the checker; `not run` in a code review: ACC-002, ACC-005, ACC-006, ACC-007, ACT-009, COPY-014, DATA-005, NAV-003, NAV-013, NAV-014, PAGE-002, RESP-001, RESP-003, RESP-004, STATE-006, VIS-001, VIS-002, VIS-003, VIS-004, VIS-005, VIS-006, VIS-007, VIS-009, VIS-012, VIS-018, VIS-021.
+- Need the steps done in a running page; in a code review, trace them through the code where the handlers are plain to follow (what happens on submit, on failure, on leaving), otherwise `not run`: ACC-001, ACC-004, ACC-016, ACC-017, ACT-013, ACT-015, COPY-011, COPY-012, DATA-009, DATA-010, DATA-012, DATA-016, DATA-018, FB-001, FB-002, FB-004, FB-006, FB-007, FB-009, FB-011, FORM-006, FORM-007, FORM-008, FORM-009, FORM-012, FORM-013, FORM-014, FORM-016, FORM-020, FORM-021, FORM-022, NAV-005, NAV-006, NAV-007, NAV-011, PAGE-007, RESP-005, RESP-006, STATE-001, STATE-002, STATE-003, STATE-004, STATE-005, STATE-007, STATE-008, STATE-010, TASK-001, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, VIS-019.
