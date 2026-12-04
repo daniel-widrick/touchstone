@@ -27,6 +27,10 @@ Read this while building. The records below are for judging.
 - **FORM-017** The form asks only for what will be used.
 - **FORM-018** Field width reflects the expected length of the answer, and units and separators are supplied by the form.
 - **FORM-019** Hint text states the same limits that validation enforces.
+- **FORM-020** A choice among many options can be typed into, and the list narrows as the user types, matching loosely.
+- **FORM-021** A control that picks from known values also accepts typed input wherever the underlying data allows other values.
+- **FORM-022** An edit that can be undone applies as soon as it is complete, with no separate Add or Apply step.
+- **FORM-023** A condition builder groups conditions with AND and OR and nests groups as deeply as the underlying language allows.
 
 ## Records
 
@@ -266,3 +270,54 @@ Read this while building. The records below are for judging.
 - Failing example: Hint 'At least 8 characters' while the server rejects anything under 12.
 - Not applicable: A field with no hint text, or no validation.
 - Sources: sm86:1.4/20; govuk:components/text-input; govuk:components/error-message
+
+### FORM-020 A choice among many options can be typed into, and the list narrows as the user types, matching loosely.
+
+- Why: Scrolling a long dropdown is slow and error-prone; people know part of the name they want, often not its start.
+- Applies when: A field picks one value from more than about ten known options, such as columns, functions, people or countries.
+- Passes when: The field accepts typing, shows matching options below it while typing, matches parts and initials anywhere in an option (ord_cust finds orders.customer_id), and is fully operable with arrow keys, Enter and Escape. The highlighted option is announced (combobox pattern).
+- Evidence: do the step in the running UI and observe
+- Severity: major. Support: consensus of published practice.
+- Passing example: Typing 'plcd' in a column field lists o.placed_at first; Down and Enter pick it.
+- Failing example: A native select listing 140 columns in schema order.
+- Not applicable: A choice among four fixed options, shown as a select or radio buttons.
+- Sources: carbon:components/combo-box/usage; apg:combobox; house:2026-12-03 working-tool feedback on a visual builder
+
+### FORM-021 A control that picks from known values also accepts typed input wherever the underlying data allows other values.
+
+- Why: A structured picker that only offers known items quietly removes things the user could otherwise do, and they leave for a rawer tool to do it.
+- Applies when: A picker of known values feeds a slot that would accept other input, such as a filter value, a join's right side, or a sort or group key that may be an expression.
+- Passes when: The same control offers the known values and accepts free text; what the free text means (a literal, an expression) is stated by the control's placeholder or by how the result shows, and invalid text is reported beside the control when the user leaves it (FORM-006).
+- Evidence: do the step in the running UI and observe
+- Severity: major. Support: house preference, not evidence.
+- Passing example: A join's right side lists the other table's columns and accepts '42' or 'now()' typed in.
+- Failing example: A group-by picker that lists columns only, so grouping by date_trunc('month', placed_at) needs a switch to raw SQL.
+- Not applicable: A slot that can only ever hold one of the listed values, such as a join type.
+- Sources: house:2026-12-03 working-tool feedback on a visual builder; carbon:components/combo-box/usage
+
+### FORM-022 An edit that can be undone applies as soon as it is complete, with no separate Add or Apply step.
+
+- Why: A second confirming click after the user has finished is busywork, and an edit left waiting for it is easily lost or mistaken for applied.
+- Applies when: A panel builds or edits items (filters, conditions, rules, columns) whose changes can be undone and whose results show live.
+- Passes when: The item takes effect when its last required part is filled in and the user leaves the field or presses Enter, and the result (preview, generated text, list) updates at once. Undo is available (FB-006). An incomplete item stays in place, marked as incomplete, until finished or removed.
+- Evidence: do the step in the running UI and observe
+- Severity: minor. Support: house preference, not evidence.
+- Exceptions: Edits that cannot be undone, cost money, or reach other people: those keep an explicit action (FB-007).
+- Passing example: Choosing a column, '>', and typing 100 then Tab adds the filter, and the SQL below updates.
+- Failing example: The same filter needs an 'Add' button pressed before anything changes.
+- Not applicable: A form whose submission cannot be undone, such as a payment.
+- Sources: house:2026-12-03 working-tool feedback on a visual builder; primer:ui-patterns/saving
+
+### FORM-023 A condition builder groups conditions with AND and OR and nests groups as deeply as the underlying language allows.
+
+- Why: Real filters mix the two (this time range, and either of these names); a builder that only joins a flat list with AND sends the user back to raw text for the common case, or changes the meaning of a condition it reads in.
+- Applies when: A form builds a filter, rule, query or search from several conditions.
+- Passes when: Each group shows its connective and can be switched between AND and OR. A condition can be paired with an alternative, or a further requirement, in a new nested group. Nesting shows as brackets or indentation so precedence is visible. A condition written elsewhere and read in keeps its grouping and shows it.
+- Evidence: do the step in the running UI and observe
+- Severity: major. Support: house preference, not evidence.
+- Exceptions: A simple search form whose conditions are only ever combined one way.
+- Sources disagree: Nesting adds visual weight that a simple filter does not need. Showing groups only once the user pairs a condition keeps the flat case flat.
+- Passing example: A filter panel showing time > now() - 1 day AND (name = 'a' OR (name = 'b' AND value > 10)) as an indented OR group holding an AND group, with the word between conditions clickable to switch it.
+- Failing example: A filter list that joins every row with AND and offers OR only by retyping the whole condition as SQL.
+- Not applicable: A form with a single condition.
+- Sources: house:2026-12-04 second session with a visual builder

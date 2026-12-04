@@ -28,6 +28,7 @@ Read this while building. The records below are for judging.
 - **VIS-018** A control's label stays on one line.
 - **VIS-019** A change of state does not change an element's size or move its neighbors.
 - **VIS-020** A screen added to an existing product uses that product's fonts, colors, spacing and components.
+- **VIS-021** Text longer than a line or two is given room sized to it.
 
 ## Records
 
@@ -278,3 +279,15 @@ Read this while building. The records below are for judging.
 - Failing example: A new page with its own palette, font and button styles in a project that has a design system.
 - Not applicable: A new project with nothing to match.
 - Sources: hhs:11:4; polson1986; hallmark:SKILL.md#Step 0; hallmark:export-formats.md#Output rule
+
+### VIS-021 Text longer than a line or two is given room sized to it.
+
+- Why: Long warnings and explanations squeezed into a small popover or corner box wrap into a tall narrow column that is hard to read and often clipped.
+- Applies when: A popover, tooltip, toast or corner panel can hold more than about two lines of text.
+- Passes when: The container is wide enough for lines of about 45 to 80 characters (VIS-002) and scrolls or grows rather than clipping, or the text moves to a panel or region of its own. Short labels may stay in a tooltip.
+- Evidence: measure a value on the running page
+- Severity: minor. Support: house preference, not evidence.
+- Passing example: Query warnings open in a panel 560 pixels wide that lists each warning on its own lines.
+- Failing example: Three warnings of a sentence each in a 300 pixel box in the corner, wrapping to twenty short lines.
+- Not applicable: Popovers that only ever hold a word or two.
+- Sources: house:2026-12-03 working-tool feedback on a visual builder; hhs:6:12

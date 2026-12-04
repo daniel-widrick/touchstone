@@ -246,3 +246,65 @@ rules:
       pass: "'On shift now' with 'updated 2 min ago' beside it; a jobs list that refreshes every 30 seconds and flashes rows that changed."
       fail: "'On shift now' that still names last night's crew on a page left open since then, with no time shown."
       na: "Values that do not change while the screen is open, such as a saved invoice."
+
+  - id: DATA-017
+    rule: "An object shows its parts where it appears, up to a limit, with a control saying how many more there are."
+    why: "Seeing an object's contents in place is what makes it usable from there; showing all of them swamps the layout, and showing none sends the user elsewhere to find them."
+    applies_when: "A box, card or node stands for an object with a list of parts the user works with, such as a table's columns or a group's members."
+    pass_when: "The first parts, up to a set number that fits the layout, are listed in the object, followed by one control naming the remainder ('12 more') that shows the rest in place, and a way to show fewer again."
+    evidence: dom
+    severity: minor
+    support: house-preference
+    sources: ["house:2026-12-03 working-tool feedback on a visual builder", "house:2026-11-16 show what fits plus More, no side scrolling"]
+    counters: [B6.7]
+    examples:
+      pass: "A table box on a query canvas lists eight columns and '+ 23 more'."
+      fail: "A table box showing only the table's name, so columns are picked from a separate dropdown; or one listing all 140 columns."
+      na: "Objects with no parts the user works with."
+
+  - id: DATA-018
+    rule: "A panel with nothing to show yet stays collapsed until it has something, and any secondary panel can be collapsed and opened again."
+    why: "An empty panel takes space from the work in progress; a panel that cannot be folded away forces the user to work around it."
+    applies_when: "A screen divided into panels or regions, such as an editor with a results area, a side panel or an output pane."
+    pass_when: "A region whose content comes from an action not yet taken (results before a first run) is collapsed to its header and opens when content arrives. Each secondary region has a control in its header to collapse and open it, showing its state (ACC-014), and the space it gives up goes to the remaining regions."
+    evidence: walk
+    severity: minor
+    support: house-preference
+    sources: ["house:2026-12-03 working-tool feedback on a visual builder", "nng:accordions-on-desktop"]
+    counters: [B6.7, B6.8]
+    examples:
+      pass: "A new query tab shows the builder full height with a collapsed 'Results' header; running the query opens it."
+      fail: "Half the window shows 'Run a query to see results here' before anything has been run, and the side panel cannot be hidden."
+      na: "A single-region screen."
+
+  - id: DATA-019
+    rule: "Two views of the same document are sections that can be open together, each collapsible, in place of a switch that shows one at a time."
+    why: "A switch hides one view to show the other, so the user cannot see how a change in one appears in the other, and the switch and any collapse control become two mechanisms for one job."
+    applies_when: "A screen offers two editable or readable views of one document, such as visual and code, rendered and source, or form and JSON."
+    pass_when: "Each view is a section with a header that opens and closes it; both can be open at once and stay in step; there is no separate mode switch for the same choice."
+    evidence: judgment
+    severity: minor
+    support: house-preference
+    sources: ["house:2026-12-03 working-tool feedback on a visual builder"]
+    counters: [B4.4]
+    exceptions: ["A narrow screen where two sections cannot both be read; the sections then open one at a time."]
+    examples:
+      pass: "'Visual' and 'SQL' headers above and below; both open shows the canvas and the SQL it produces, editable either way."
+      fail: "A 'SQL | Visual' toggle in the toolbar plus a separately collapsible SQL pane inside the visual view."
+      na: "A screen with one view of its content."
+
+  - id: DATA-020
+    rule: "A panel of several independent parts shows one part at a time, behind tabs that name each part and show how much it holds."
+    why: "One long scrolling pane puts the later parts out of sight, so the user scrolls to find a section and loses track of what is set; tabs keep every part one click away, and counts on them say where the settings are."
+    applies_when: "A side panel or settings area holds three or more sections that are edited independently and together run longer than the panel."
+    pass_when: "Each part has a tab (the ARIA tab pattern, arrow keys move between tabs) with its name and a count or marker when it holds something; only the selected part shows; selecting an object elsewhere that belongs to a part opens that part. Parts that must be read together share a tab."
+    evidence: dom
+    severity: minor
+    support: some-support
+    sources: ["house:2026-12-04 second session with a visual builder", "apg:tabs", "nng:tabs-used-right"]
+    exceptions: ["A form filled top to bottom once, such as a checkout, where steps or a single page suit better."]
+    dissent: "Tabs hide content, and NN/g warns against them when users must compare across parts. Counts on the tabs say what is hidden, and parts compared together share a tab."
+    examples:
+      pass: "A query builder's side panel with tabs Columns 3, Filters 4, Group, Sort & limit 2 and WITH, where clicking a join on the canvas opens that join's tab."
+      fail: "Joins, columns, filters, grouping, sorting and limits stacked in one pane that scrolls past the screen."
+      na: "A panel with one or two short sections."

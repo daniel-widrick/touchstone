@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased
+
+Nine rules from hands-on feedback on a visual query builder in a desktop
+database tool (house decision of 2026-12-03):
+
+- ACT-014 every control names what it does on hover and focus, in five words
+  or fewer.
+- ACT-015 the thing shown is the way to change it (click a join to edit it,
+  tick a column in place).
+- FORM-020 long choice lists are typed into with loose matching.
+- FORM-021 pickers of known values also accept typed input where the data
+  allows it.
+- FORM-022 an undoable edit applies when complete, with no Add step.
+- DATA-017 an object lists its parts in place up to a limit, with "N more".
+- DATA-018 output panels start collapsed until there is output; secondary
+  panels collapse.
+- DATA-019 two views of one document are collapsible sections, not a switch.
+- VIS-021 long text gets room sized to it.
+
+Three more from a second session with the same builder (house decision of
+2026-12-04):
+
+- ACT-016 listed objects drag onto the workspace that uses them, with a drop
+  target and a click equivalent.
+- FORM-023 condition builders group with AND and OR and nest the groups.
+- DATA-020 a panel of several independent parts shows one at a time, behind
+  tabs with counts.
+
 ## 0.3.0
 
 From two rounds of feedback after audits and pull-request reviews of

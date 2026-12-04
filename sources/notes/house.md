@@ -75,3 +75,48 @@ From feedback after audits of two production products.
   major rule it does not win, but the failure is reported once as a finding
   about the convention, because the fix belongs to the convention across the
   product.
+
+## 2026-12-03 working-tool feedback on a visual builder
+
+From the owner's first hands-on session with a visual SQL query builder in a
+desktop database tool, after it had passed tests and review.
+
+- Results and other output regions start collapsed until there is output,
+  and secondary panels (the clause side panel, the results) can be folded
+  away. Rule: DATA-018.
+- A table box on the canvas lists its columns up to a limit with a "more"
+  control, and each column can be ticked in or out of the output there.
+  Rules: DATA-017, ACT-015.
+- Clicking a join on the canvas should go to that join's settings; the
+  canvas depicting it and doing nothing was a dead end. Rule: ACT-015.
+- A condition's right side must take a column or typed text in one control,
+  and grouping and sorting must take expressions as well as columns. Rule:
+  FORM-021.
+- Long pick lists should be typed into with loose matching below the field.
+  Rule: FORM-020.
+- Having to press "Add" after filling in a filter was clunky; a complete
+  condition should apply and the SQL update at once. Rule: FORM-022.
+- Every button needs hover text saying what it is or does, in five words at
+  most. The limit matters as much as the presence. Rule: ACT-014.
+- "SQL condition" was not understood: a label named after the mechanism.
+  Existing rules COPY-007 and COPY-009 already cover it.
+- The visual and SQL views should be collapsible sections, which then are
+  the mode choice, in place of a toggle plus a collapsible SQL pane. Rule:
+  DATA-019.
+- Long hint text in a small box in the corner was hard to read. Rule:
+  VIS-021.
+- Reason, common to all: the builder was correct but made the user go to the
+  controls instead of acting on what was in front of them, and asked for
+  steps that added nothing.
+
+## 2026-12-04 second session with a visual builder
+
+From the owner's second hands-on session with the same visual SQL query
+builder.
+
+- Tables listed in the schema tree beside the canvas should drag onto it;
+  finding them again in a picker repeated work. Rule: ACT-016.
+- Adding conditions gave only a flat AND list; real filters need AND and OR
+  groups, nested, with brackets. Rule: FORM-023.
+- Joins, columns, filters and the rest as one long scrolling pane was bad;
+  split them so one part shows at a time. Rule: DATA-020.
