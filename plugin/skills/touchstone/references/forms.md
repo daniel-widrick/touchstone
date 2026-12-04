@@ -30,6 +30,7 @@ Read this while building. The records below are for judging.
 - **FORM-020** A choice among many options can be typed into, and the list narrows as the user types, matching loosely.
 - **FORM-021** A control that picks from known values also accepts typed input wherever the underlying data allows other values.
 - **FORM-022** An edit that can be undone applies as soon as it is complete, with no separate Add or Apply step.
+- **FORM-023** A condition builder groups conditions with AND and OR and nests groups as deeply as the underlying language allows.
 
 ## Records
 
@@ -306,3 +307,17 @@ Read this while building. The records below are for judging.
 - Failing example: The same filter needs an 'Add' button pressed before anything changes.
 - Not applicable: A form whose submission cannot be undone, such as a payment.
 - Sources: house:2026-12-03 working-tool feedback on a visual builder; primer:ui-patterns/saving
+
+### FORM-023 A condition builder groups conditions with AND and OR and nests groups as deeply as the underlying language allows.
+
+- Why: Real filters mix the two (this time range, and either of these names); a builder that only joins a flat list with AND sends the user back to raw text for the common case, or changes the meaning of a condition it reads in.
+- Applies when: A form builds a filter, rule, query or search from several conditions.
+- Passes when: Each group shows its connective and can be switched between AND and OR. A condition can be paired with an alternative, or a further requirement, in a new nested group. Nesting shows as brackets or indentation so precedence is visible. A condition written elsewhere and read in keeps its grouping and shows it.
+- Evidence: do the step in the running UI and observe
+- Severity: major. Support: house preference, not evidence.
+- Exceptions: A simple search form whose conditions are only ever combined one way.
+- Sources disagree: Nesting adds visual weight that a simple filter does not need. Showing groups only once the user pairs a condition keeps the flat case flat.
+- Passing example: A filter panel showing time > now() - 1 day AND (name = 'a' OR (name = 'b' AND value > 10)) as an indented OR group holding an AND group, with the word between conditions clickable to switch it.
+- Failing example: A filter list that joins every row with AND and offers OR only by retyping the whole condition as SQL.
+- Not applicable: A form with a single condition.
+- Sources: house:2026-12-04 second session with a visual builder

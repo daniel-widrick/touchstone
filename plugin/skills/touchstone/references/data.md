@@ -27,6 +27,7 @@ Read this while building. The records below are for judging.
 - **DATA-017** An object shows its parts where it appears, up to a limit, with a control saying how many more there are.
 - **DATA-018** A panel with nothing to show yet stays collapsed until it has something, and any secondary panel can be collapsed and opened again.
 - **DATA-019** Two views of the same document are sections that can be open together, each collapsible, in place of a switch that shows one at a time.
+- **DATA-020** A panel of several independent parts shows one part at a time, behind tabs that name each part and show how much it holds.
 
 ## Records
 
@@ -260,3 +261,17 @@ Read this while building. The records below are for judging.
 - Failing example: A 'SQL | Visual' toggle in the toolbar plus a separately collapsible SQL pane inside the visual view.
 - Not applicable: A screen with one view of its content.
 - Sources: house:2026-12-03 working-tool feedback on a visual builder
+
+### DATA-020 A panel of several independent parts shows one part at a time, behind tabs that name each part and show how much it holds.
+
+- Why: One long scrolling pane puts the later parts out of sight, so the user scrolls to find a section and loses track of what is set; tabs keep every part one click away, and counts on them say where the settings are.
+- Applies when: A side panel or settings area holds three or more sections that are edited independently and together run longer than the panel.
+- Passes when: Each part has a tab (the ARIA tab pattern, arrow keys move between tabs) with its name and a count or marker when it holds something; only the selected part shows; selecting an object elsewhere that belongs to a part opens that part. Parts that must be read together share a tab.
+- Evidence: inspect the running page
+- Severity: minor. Support: some research support.
+- Exceptions: A form filled top to bottom once, such as a checkout, where steps or a single page suit better.
+- Sources disagree: Tabs hide content, and NN/g warns against them when users must compare across parts. Counts on the tabs say what is hidden, and parts compared together share a tab.
+- Passing example: A query builder's side panel with tabs Columns 3, Filters 4, Group, Sort & limit 2 and WITH, where clicking a join on the canvas opens that join's tab.
+- Failing example: Joins, columns, filters, grouping, sorting and limits stacked in one pane that scrolls past the screen.
+- Not applicable: A panel with one or two short sections.
+- Sources: house:2026-12-04 second session with a visual builder; apg:tabs; nng:tabs-used-right

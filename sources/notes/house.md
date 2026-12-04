@@ -108,3 +108,15 @@ desktop database tool, after it had passed tests and review.
 - Reason, common to all: the builder was correct but made the user go to the
   controls instead of acting on what was in front of them, and asked for
   steps that added nothing.
+
+## 2026-12-04 second session with a visual builder
+
+From the owner's second hands-on session with the same visual SQL query
+builder.
+
+- Tables listed in the schema tree beside the canvas should drag onto it;
+  finding them again in a picker repeated work. Rule: ACT-016.
+- Adding conditions gave only a flat AND list; real filters need AND and OR
+  groups, nested, with brackets. Rule: FORM-023.
+- Joins, columns, filters and the rest as one long scrolling pane was bad;
+  split them so one part shows at a time. Rule: DATA-020.

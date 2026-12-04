@@ -349,3 +349,19 @@ rules:
       pass: "Choosing a column, '>', and typing 100 then Tab adds the filter, and the SQL below updates."
       fail: "The same filter needs an 'Add' button pressed before anything changes."
       na: "A form whose submission cannot be undone, such as a payment."
+
+  - id: FORM-023
+    rule: "A condition builder groups conditions with AND and OR and nests groups as deeply as the underlying language allows."
+    why: "Real filters mix the two (this time range, and either of these names); a builder that only joins a flat list with AND sends the user back to raw text for the common case, or changes the meaning of a condition it reads in."
+    applies_when: "A form builds a filter, rule, query or search from several conditions."
+    pass_when: "Each group shows its connective and can be switched between AND and OR. A condition can be paired with an alternative, or a further requirement, in a new nested group. Nesting shows as brackets or indentation so precedence is visible. A condition written elsewhere and read in keeps its grouping and shows it."
+    evidence: walk
+    severity: major
+    support: house-preference
+    sources: ["house:2026-12-04 second session with a visual builder"]
+    exceptions: ["A simple search form whose conditions are only ever combined one way."]
+    dissent: "Nesting adds visual weight that a simple filter does not need. Showing groups only once the user pairs a condition keeps the flat case flat."
+    examples:
+      pass: "A filter panel showing time > now() - 1 day AND (name = 'a' OR (name = 'b' AND value > 10)) as an indented OR group holding an AND group, with the word between conditions clickable to switch it."
+      fail: "A filter list that joins every row with AND and offers OR only by retyping the whole condition as SQL."
+      na: "A form with a single condition."

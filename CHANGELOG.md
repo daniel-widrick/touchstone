@@ -19,6 +19,15 @@ database tool (house decision of 2026-12-03):
 - DATA-019 two views of one document are collapsible sections, not a switch.
 - VIS-021 long text gets room sized to it.
 
+Three more from a second session with the same builder (house decision of
+2026-12-04):
+
+- ACT-016 listed objects drag onto the workspace that uses them, with a drop
+  target and a click equivalent.
+- FORM-023 condition builders group with AND and OR and nest the groups.
+- DATA-020 a panel of several independent parts shows one at a time, behind
+  tabs with counts.
+
 ## 0.3.0
 
 From two rounds of feedback after audits and pull-request reviews of

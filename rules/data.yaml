@@ -292,3 +292,19 @@ rules:
       pass: "'Visual' and 'SQL' headers above and below; both open shows the canvas and the SQL it produces, editable either way."
       fail: "A 'SQL | Visual' toggle in the toolbar plus a separately collapsible SQL pane inside the visual view."
       na: "A screen with one view of its content."
+
+  - id: DATA-020
+    rule: "A panel of several independent parts shows one part at a time, behind tabs that name each part and show how much it holds."
+    why: "One long scrolling pane puts the later parts out of sight, so the user scrolls to find a section and loses track of what is set; tabs keep every part one click away, and counts on them say where the settings are."
+    applies_when: "A side panel or settings area holds three or more sections that are edited independently and together run longer than the panel."
+    pass_when: "Each part has a tab (the ARIA tab pattern, arrow keys move between tabs) with its name and a count or marker when it holds something; only the selected part shows; selecting an object elsewhere that belongs to a part opens that part. Parts that must be read together share a tab."
+    evidence: dom
+    severity: minor
+    support: some-support
+    sources: ["house:2026-12-04 second session with a visual builder", "apg:tabs", "nng:tabs-used-right"]
+    exceptions: ["A form filled top to bottom once, such as a checkout, where steps or a single page suit better."]
+    dissent: "Tabs hide content, and NN/g warns against them when users must compare across parts. Counts on the tabs say what is hidden, and parts compared together share a tab."
+    examples:
+      pass: "A query builder's side panel with tabs Columns 3, Filters 4, Group, Sort & limit 2 and WITH, where clicking a join on the canvas opens that join's tab."
+      fail: "Joins, columns, filters, grouping, sorting and limits stacked in one pane that scrolls past the screen."
+      na: "A panel with one or two short sections."

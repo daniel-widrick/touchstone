@@ -23,6 +23,7 @@ Read this while building. The records below are for judging.
 - **ACT-013** Menus and popovers open on click or key press.
 - **ACT-014** Every control names what it does on hover and on keyboard focus, in five words or fewer.
 - **ACT-015** Where the screen shows a thing the user can change, the thing itself is the way to change it.
+- **ACT-016** Objects listed in one part of a tool can be dragged onto the workspace that uses them, with a visible drop target and a click equivalent.
 
 ## Records
 
@@ -215,3 +216,16 @@ Read this while building. The records below are for judging.
 - Failing example: A diagram whose join lines do nothing when clicked, while the join type is edited in a form under an unrelated heading.
 - Not applicable: A static picture with nothing the user can change.
 - Sources: hutchins1985; house:2026-12-03 working-tool feedback on a visual builder
+
+### ACT-016 Objects listed in one part of a tool can be dragged onto the workspace that uses them, with a visible drop target and a click equivalent.
+
+- Why: When a list of objects sits beside a canvas or builder, dragging one across is the direct way to say use this here; sending the user to a picker to find the same object again repeats a search they have already done.
+- Applies when: A working tool shows a list, tree or palette of objects next to a canvas, builder or panel that takes those objects.
+- Passes when: A listed object dragged over the workspace shows where it will land (an outline or a hint), and dropping it does what the add control would do with that object, such as joining a table on its foreign key. Something the workspace cannot take is refused with a short reason. A button or picker does the same without dragging.
+- Evidence: do the step in the running UI and observe
+- Severity: minor. Support: some research support.
+- Exceptions: Touch-first screens where dragging conflicts with scrolling may rely on the add control alone.
+- Passing example: Dragging a table from the schema tree onto a query canvas adds it, joined on its key, and the canvas shows a dashed outline while the table is over it.
+- Failing example: A schema tree beside the canvas whose rows cannot be dragged, so adding a table means opening a picker and typing its name again.
+- Not applicable: A screen with no list of objects beside a workspace.
+- Sources: house:2026-12-04 second session with a visual builder; nng:drag-drop; apple:drag-and-drop; wcag22:2.5.7
